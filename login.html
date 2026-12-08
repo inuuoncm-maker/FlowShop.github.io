@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="Login portal artist Flow Music Group.">
+  <title>Artist Login — Flow Music Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#070b16;--panel:#0d1428;--panel-2:#111a32;--blue:#3f7cff;--blue-2:#73a1ff;--text:#f5f7ff;--muted:#98a3ba;--line:rgba(147,166,210,.16);--display:'Space Grotesk',sans-serif;--body:'DM Sans',sans-serif}
+    *{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);-webkit-font-smoothing:antialiased}.shell{min-height:100%;display:grid;grid-template-columns:minmax(420px,1.08fr) minmax(480px,.92fr)}
+    .brand-panel{position:relative;overflow:hidden;padding:42px 52px;display:flex;flex-direction:column;background:linear-gradient(145deg,#080d1c 0%,#091124 58%,#0b1834 100%)}.brand-panel:before{content:'';position:absolute;width:650px;height:650px;border-radius:50%;right:-310px;bottom:-310px;border:1px solid rgba(63,124,255,.25);box-shadow:0 0 0 70px rgba(63,124,255,.025),0 0 0 140px rgba(63,124,255,.018)}.brand-panel:after{content:'';position:absolute;width:270px;height:270px;left:-145px;top:44%;border-radius:50%;border:1px solid rgba(115,161,255,.12)}
+    .brand{position:relative;z-index:2;display:inline-flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;font:700 15px var(--display);width:max-content}.brand-mark{width:37px;height:37px;border:1px solid rgba(115,161,255,.5);border-radius:50%;display:grid;place-items:center;background:var(--blue);box-shadow:0 0 25px rgba(63,124,255,.25);font-size:19px}.brand small{display:block;color:var(--muted);font:600 8px var(--body);letter-spacing:2.2px;margin-top:3px}
+    .visual{position:relative;z-index:2;margin:auto 0}.visual-copy{max-width:520px}.visual-copy .kicker{display:flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:2.2px;font-size:10px;font-weight:700;color:var(--blue-2)}.visual-copy .kicker:before{content:'';width:24px;height:2px;background:var(--blue)}h1{font:600 clamp(44px,5.2vw,72px)/.98 var(--display);letter-spacing:-4.5px;margin:23px 0 20px}h1 span{color:var(--blue-2)}.visual-copy p{max-width:430px;color:#a9b3c8;font-size:15px;line-height:1.75}.signal{display:flex;align-items:center;gap:13px;margin-top:38px}.signal-bars{height:34px;display:flex;align-items:center;gap:3px}.signal-bars i{width:3px;border-radius:4px;background:var(--blue);box-shadow:0 0 10px rgba(63,124,255,.55)}.signal-bars i:nth-child(1){height:8px}.signal-bars i:nth-child(2){height:18px}.signal-bars i:nth-child(3){height:28px}.signal-bars i:nth-child(4){height:13px}.signal-bars i:nth-child(5){height:22px}.signal-bars i:nth-child(6){height:9px}.signal span{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#7d89a2}
+    .login-panel{background:#f4f6fb;color:#101527;padding:42px clamp(44px,6vw,92px);display:flex;flex-direction:column}.back-link{align-self:flex-end;color:#69738a;text-decoration:none;font-size:12px;font-weight:600}.back-link:hover{color:var(--blue)}.login-wrap{width:min(420px,100%);margin:auto}.login-wrap h2{font:700 38px/1.08 var(--display);letter-spacing:-2.4px;margin:0 0 10px}.intro{color:#747d91;font-size:13px;margin:0 0 31px}.field{display:block;margin-bottom:16px}.field-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.field label{font-size:12px;font-weight:700}.field-head a{font-size:11px;color:#315fa9;text-decoration:none}.field input{width:100%;height:48px;border:1px solid #d7ddea;border-radius:5px;background:white;color:#101527;padding:0 14px;font:500 13px var(--body);outline:none;transition:border .2s,box-shadow .2s}.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(63,124,255,.11)}.field input::placeholder{color:#adb4c2}.password-row{position:relative}.password-row input{padding-right:48px}.password-toggle{position:absolute;right:9px;top:7px;width:34px;height:34px;border:0;border-radius:4px;background:transparent;color:#7f8798;cursor:pointer;font-size:16px}.remember{display:flex;align-items:center;gap:8px;font-size:12px;color:#69738a;margin:2px 0 20px}.remember input{accent-color:var(--blue)}.submit{width:100%;height:49px;border:0;border-radius:5px;background:var(--blue);color:white;font:700 13px var(--body);cursor:pointer;box-shadow:0 10px 24px rgba(63,124,255,.22);transition:transform .2s,background .2s}.submit:hover{transform:translateY(-2px);background:#3168da}.divider{display:flex;align-items:center;gap:12px;color:#a1a7b4;font-size:10px;margin:22px 0}.divider:before,.divider:after{content:'';height:1px;flex:1;background:#dde2ec}.social{width:100%;height:48px;border:1px solid #d7ddea;border-radius:5px;background:white;color:#283044;font:700 12px var(--body);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}.social:hover{background:#fafbfe}.google-g{font:700 17px Arial,sans-serif;color:#4285f4}.signup{text-align:center;color:#747d91;font-size:12px;margin:26px 0 0}.signup a{color:#315fa9;font-weight:700;text-decoration:none}.status{min-height:17px;margin:10px 0 0;color:#315fa9;font-size:11px;text-align:center}
+    @media(max-width:900px){.shell{grid-template-columns:1fr}.brand-panel{min-height:270px;padding:28px 32px}.brand-panel:before{width:430px;height:430px}.visual{margin:55px 0 35px}.visual-copy h1{font-size:48px}.visual-copy p{max-width:520px}.signal{display:none}.login-panel{min-height:640px;padding:30px 32px 55px}.back-link{margin-bottom:35px}}
+    @media(max-width:480px){.brand-panel{min-height:235px;padding:24px 20px}.brand-panel:before{right:-360px}.visual{margin:42px 0 20px}.visual-copy h1{font-size:40px;letter-spacing:-3px}.visual-copy p{font-size:13px}.login-panel{padding:22px 20px 45px}.back-link{margin-bottom:24px}.login-wrap h2{font-size:32px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="brand-panel" aria-label="Tentang Flow Music Group">
+      <a class="brand" href="index.html" aria-label="Kembali ke beranda"><span class="brand-mark">F</span><span>FLOW MUSIC<small>GROUP</small></span></a>
+      <div class="visual"><div class="visual-copy"><div class="kicker">Artist portal</div><h1>Karya kamu.<br><span>Alurnya terus.</span></h1><p>Kelola rilisan, pantau perjalanan musikmu, dan temukan langkah berikutnya bersama Flow Music Group.</p></div><div class="signal"><div class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>Portal artist aktif</span></div></div>
+    </section>
+    <section class="login-panel">
+      <a class="back-link" href="index.html">← Kembali ke situs</a>
+      <form class="login-wrap" id="loginForm">
+        <h2>Masuk ke portal</h2>
+        <p class="intro">Masuk untuk mengelola akun artist kamu.</p>
+        <div class="field"><div class="field-head"><label for="email">Email</label></div><input id="email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required></div>
+        <div class="field"><div class="field-head"><label for="password">Kata sandi</label><a href="#" id="forgotLink">Lupa kata sandi?</a></div><div class="password-row"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required><button class="password-toggle" id="passwordToggle" type="button" aria-label="Tampilkan kata sandi">◉</button></div></div>
+        <label class="remember"><input type="checkbox" name="remember"> Ingat saya di perangkat ini</label>
+        <button class="submit" type="submit">Masuk ke akun artist</button>
+        <div class="status" id="status" role="status"></div>
+        <div class="divider">atau lanjutkan dengan</div>
+        <button class="social" type="button" id="googleLogin"><span class="google-g">G</span> Masuk dengan Google</button>
+        <p class="signup">Belum memiliki akun artist? <a href="mailto:hello@flowmusic.group?subject=Pendaftaran%20Artist%20Flow%20Music%20Group">Daftar sekarang</a></p>
+      </form>
+    </section>
+  </main>
+  <script>
+    const password=document.getElementById('password');
+    const passwordToggle=document.getElementById('passwordToggle');
+    passwordToggle.addEventListener('click',()=>{const visible=password.type==='text';password.type=visible?'password':'text';passwordToggle.textContent=visible?'◉':'○';passwordToggle.setAttribute('aria-label',visible?'Tampilkan kata sandi':'Sembunyikan kata sandi')});
+    document.getElementById('loginForm').addEventListener('submit',(event)=>{event.preventDefault();document.getElementById('status').textContent='Demo login berhasil—hubungkan formulir ini ke sistem autentikasi.'});
+    document.getElementById('forgotLink').addEventListener('click',(event)=>{event.preventDefault();document.getElementById('status').textContent='Instruksi pemulihan kata sandi akan dikirim melalui email.'});
+    document.getElementById('googleLogin').addEventListener('click',()=>{document.getElementById('status').textContent='Demo Google Login—hubungkan OAuth untuk mengaktifkan login.'});
+  </script>
+</body>
+</html>
