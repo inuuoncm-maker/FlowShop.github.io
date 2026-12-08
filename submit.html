@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdf8">
+  <title>Submit Lagu — Flow Music Group</title>
+  <style>
+    :root{font-family:Arial,sans-serif;color:#1a1b18;background:#fffdf8;--gold:#f2b928;--line:#e9e5db;--muted:#77776f}
+    *{box-sizing:border-box}body{margin:0}.wrap{width:min(100% - 36px,720px);margin:0 auto;padding:52px 0 80px}
+    a{color:inherit}.back{display:inline-block;margin-bottom:32px;text-decoration:none}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700;color:#9b6b00}
+    h1{font-size:clamp(38px,8vw,64px);line-height:1;margin:14px 0} .intro{color:var(--muted);line-height:1.6;margin:0 0 30px}
+    form{background:#fff;padding:clamp(20px,5vw,36px);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px #1a1b180a}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{margin-bottom:18px}label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+    input,select,textarea{width:100%;font:inherit;padding:12px 13px;border:1px solid #d9d5ca;border-radius:9px;background:#fff;color:inherit}input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+    textarea{min-height:110px;resize:vertical}.hint{font-size:12px;color:var(--muted);margin:6px 0 0}.submit{border:0;border-radius:999px;background:var(--gold);padding:14px 22px;font:700 15px inherit;cursor:pointer}.submit:disabled{opacity:.6;cursor:wait}
+    #status{min-height:24px;margin:14px 0 0;font-size:14px}.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+    @media(max-width:560px){.grid{grid-template-columns:1fr;gap:0}.wrap{padding-top:32px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="./">← Kembali ke Flow Music Group</a>
+    <div class="eyebrow">Kirim karya</div>
+    <h1>Submit Lagu</h1>
+    <p class="intro">Ceritakan tentang rilisanmu. Pastikan tautan audio dapat dibuka oleh tim Flow Music Group.</p>
+    <form id="submission-form">
+      <div class="grid">
+        <div class="field"><label for="artist">Nama artis / band *</label><input id="artist" name="artist" required maxlength="120" autocomplete="name"></div>
+        <div class="field"><label for="title">Judul lagu *</label><input id="title" name="title" required maxlength="180"></div>
+      </div>
+      <div class="grid">
+        <div class="field"><label for="genre">Genre *</label><input id="genre" name="genre" required maxlength="80" placeholder="Contoh: Pop alternatif"></div>
+        <div class="field"><label for="releaseDate">Target tanggal rilis</label><input id="releaseDate" name="releaseDate" type="date"></div>
+      </div>
+      <div class="field"><label for="audioUrl">Tautan audio *</label><input id="audioUrl" name="audioUrl" type="url" required maxlength="500" placeholder="https://..."><p class="hint">Gunakan tautan privat/streaming yang bisa diakses tim. Jangan kirim kata sandi.</p></div>
+      <div class="field"><label for="coverUrl">Tautan cover (opsional)</label><input id="coverUrl" name="coverUrl" type="url" maxlength="500" placeholder="https://..."><p class="hint">Unggah cover ke layanan penyimpanan lalu tempel tautannya.</p></div>
+      <div class="field"><label for="notes">Catatan (opsional)</label><textarea id="notes" name="notes" maxlength="2000" placeholder="Info tambahan tentang lagu atau rilisan"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="website">Jangan isi kolom ini</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="submit" type="submit">Kirim lagu <span aria-hidden="true">↗</span></button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script>
+    // Setelah deploy Worker, isi dengan URL workers.dev milikmu (tanpa garis miring di akhir).
+    const WORKER_URL = 'https://REPLACE-WITH-YOUR-WORKER.workers.dev';
+    const form = document.getElementById('submission-form');
+    const statusEl = document.getElementById('status');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (WORKER_URL.includes('REPLACE-WITH-YOUR-WORKER')) {
+        statusEl.textContent = 'Form belum aktif. Backend Cloudflare Worker perlu di-deploy dan URL-nya dipasang terlebih dahulu.';
+        return;
+      }
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      statusEl.textContent = 'Mengirim…';
+      const payload = Object.fromEntries(new FormData(form).entries());
+      try {
+        const response = await fetch(`${WORKER_URL}/api/submit`, {
+          method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Pengiriman gagal. Coba lagi nanti.');
+        form.reset();
+        statusEl.textContent = 'Terima kasih! Lagu berhasil dikirim ke tim Flow Music Group.';
+      } catch (error) {
+        statusEl.textContent = error.message || 'Tidak dapat menghubungi server. Coba lagi nanti.';
+      } finally { button.disabled = false; }
+    });
+  </script>
+</body>
+</html>
